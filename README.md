@@ -12,9 +12,11 @@ Download or clone this repository, follow the installation instructions below, a
 
 **Recreate the example video**
 
-A complete example project for the Arkansas River Trail is available as a separate download in the [GitHub Releases](../../releases) section. It includes the GPX file, original example photos, matching data, spreadsheet settings, and scripts needed to recreate the example video.
+A complete example project for the Arkansas River Trail is available as a separate download in the GitHub Releases section. It includes the GPX file, original example photos, matching data, spreadsheet settings, and scripts needed to recreate the example video.
 
-After extracting the example project and completing the setup below, run:
+After downloading and extracting the example project, follow the setup instructions in the Installation and Setup section below, including installing Python, FFmpeg, and the required Python packages (as needed)
+
+Once setup is complete, open PowerShell in the extracted project folder and run:
 
 ```powershell
 python build_video.py

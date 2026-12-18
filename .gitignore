@@ -1,0 +1,36 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# IDE and editor settings
+.idea/
+.vscode/
+*.iml
+
+# Operating system files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Generated video and preview files
+trail_video.mp4
+trail_video_draft.mp4
+preview_*.png
+photo_storyboard.png
+video_details.xlsx
+
+# Temporary files
+*.tmp
+*.temp
+tmp*/
+~$*.xlsx
+
+# Zipped copies of the photos
+photos/*.zip

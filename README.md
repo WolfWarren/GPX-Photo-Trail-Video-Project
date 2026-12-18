@@ -14,12 +14,14 @@ Download or clone this repository, follow the installation instructions below, a
 
 A complete example project for the Arkansas River Trail is available as a separate download in the GitHub Releases section. It includes the GPX file, the example photos (cropped and aligned for the example video), matching data, spreadsheet settings, and scripts needed to recreate the example video.
 
-After downloading and extracting the example project, follow the setup instructions in the Installation and Setup section below, including installing Python, FFmpeg, and the required Python packages (as needed)
+After downloading and extracting the example project, follow the setup instructions in the Installation and Setup section below, including installing Python, FFmpeg, and the required Python packages if you haven't already.
 
-Once setup is complete, open PowerShell in the extracted project folder and run:
+Once setup is complete, open the extracted project folder in File Explorer. Click the folder's address bar, type `powershell`, and press Enter to open PowerShell in that folder.
+
+Run:
 
 ```powershell
-python build_video.py
+py build_video.py
 ```
 
 **Skip `trail_matcher.py`** when recreating the included example unless you change the photos or GPX file. It rewrites `trail_photos.xlsx` and can erase hand edits, so back up the spreadsheet first.
@@ -131,13 +133,19 @@ Open PowerShell in the project folder and run:
 ```powershell
 py -m venv .venv
 .\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
+py -m pip install --upgrade pip
+py -m pip install -r requirements.txt
 ```
 
 This creates an isolated Python environment for the project and installs the required packages.
 
-If PowerShell prevents activation because of its execution policy, you may need to adjust the policy for your user account before activating the environment.
+If PowerShell prevents activation because of its execution policy, run the following command to allow locally installed scripts for your user account:
+
+```powershell
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser
+```
+
+Then retry the environment activation command.
 
 ## Running the Project
 
@@ -146,7 +154,7 @@ Run the scripts from PowerShell while the virtual environment is activated and t
 ### 1. Match Photos to the Trail
 
 ```powershell
-python trail_matcher.py
+py trail_matcher.py
 ```
 
 This script reads the GPX file and photos, matches photos to locations along the route, and generates:
@@ -198,7 +206,7 @@ A full render takes a while, so these three scripts let you check your work firs
 #### Check the look: `preview_frames.py`
 
 ```powershell
-python preview_frames.py
+py preview_frames.py
 ```
 
 Draws up to five still frames using the same drawing code and spreadsheet settings as the video. Use it to check colors, fonts, the trail line, overlays and photo layout. The stills are always full size, even when Draft Mode is on.
@@ -216,7 +224,7 @@ A screen that is turned off in your settings, such as the intro, has no still.
 #### Check the order and placement: `make_storyboard.py`
 
 ```powershell
-python make_storyboard.py
+py make_storyboard.py
 ```
 
 Generates `photo_storyboard.png`, with one panel per photo in the order it will appear, including any `Photo #` changes. Each panel shows the photo beside a map with its location circled, along with its filename and how far along the trail it is. Use it to spot photos that are out of order or in the wrong place. The `Storyboard Columns` setting controls how many panels go across.
@@ -224,7 +232,7 @@ Generates `photo_storyboard.png`, with one panel per photo in the order it will 
 #### Check the timing: `video_details.py`
 
 ```powershell
-python video_details.py
+py video_details.py
 ```
 
 Generates `video_details.xlsx`, a report of the planned video timeline without rendering any frames. It includes the total length, the settings the builder will use, your Photos tab entries and an analysis of each trail leg. Use it to see why the video is a certain length or why a leg moves or cross-fades. It follows Draft Mode, so the frame counts change when Draft Mode is on.
@@ -232,7 +240,7 @@ Generates `video_details.xlsx`, a report of the planned video timeline without r
 ### 4. Build the Video
 
 ```powershell
-python build_video.py
+py build_video.py
 ```
 
 The script reads the GPX file, photo matches, and settings from the spreadsheet to generate the video.
@@ -272,6 +280,17 @@ The project is still evolving. The following are known areas for improvement and
 
 These ideas are not necessarily planned for a specific release. They represent opportunities to improve the project's flexibility, appearance, and functionality over time.
 
+## Inspirations, Resources, and Acknowledgments
+
+- [Rumbo](https://www.rumbo.world/home) – Inspired the concept of turning GPS trails into animated video recaps.
+- [AllTrails](https://www.alltrails.com/) – A resource for discovering trails and obtaining GPX route files.
+- [CARTO](https://carto.com/) – Provides the Dark Matter basemap tiles used in the project's default map style.
+- [OpenStreetMap](https://www.openstreetmap.org/copyright) – Provides geographic data used in the basemap.
+
+### Development Assistance
+
+- [Claude](https://claude.ai/) and [ChatGPT](https://chatgpt.com/) – AI-assisted coding, troubleshooting, debugging, and development support.
+- 
 ## License
 
 The code is released under the MIT License; see `LICENSE`. The photos and GPX file in the example project download are not covered by that license and may not be reused without permission.

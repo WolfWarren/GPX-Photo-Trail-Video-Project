@@ -12,7 +12,7 @@ Download or clone this repository, follow the installation instructions below, a
 
 **Recreate the example video**
 
-A complete example project for the Arkansas River Trail is available as a separate download in the GitHub Releases section. It includes the GPX file, original example photos, matching data, spreadsheet settings, and scripts needed to recreate the example video.
+A complete example project for the Arkansas River Trail is available as a separate download in the GitHub Releases section. It includes the GPX file, the example photos (cropped and aligned for the example video), matching data, spreadsheet settings, and scripts needed to recreate the example video.
 
 After downloading and extracting the example project, follow the setup instructions in the Installation and Setup section below, including installing Python, FFmpeg, and the required Python packages (as needed)
 
@@ -63,6 +63,15 @@ Some ways to transfer your photos while retaining their metadata include:
 - Emailing photos to yourself can also work, but make sure the original metadata stays attached. Some email services or transfer methods may compress images or strip metadata.
 
 Smartphone photos generally contain useful GPS and timestamp information, provided those details haven't been removed during editing or sharing.
+
+### Optional: Cropping and Aligning Photos
+
+You can edit photos before running the project to control exactly how they look in the video.
+
+- **Crop to your video shape.** Cropping photos to match your video's aspect ratio (for example, 9:16 for vertical video) gives you control over what is shown and what is left out.
+- **Edit copies.** Keep your untouched originals somewhere safe and put the edited versions in the `photos` folder.
+- **Keep the metadata.** Editing and exporting can remove the date, time and GPS data that the project relies on. Check that your edited photos still have them before running `trail_matcher.py`.
+- **Keep filenames the same.** Spreadsheet settings are matched to photos by filename, including the extension. If you replace a photo after setting up the spreadsheet, use the same name, or your settings for that photo may be ignored.
 
 ## Installation and Setup
 

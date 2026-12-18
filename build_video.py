@@ -1625,7 +1625,7 @@ def draw_map_frame(fig, gs, lats, lons, eles, trail_name, progress,
         shift = 0.0
         if SHOW_TITLE and show_corner_title and DISTANCE_TRACKER_POSITION == TITLE_POSITION:
             title_size = _text_pts(TITLE_SIZE_MULT)
-            shift = title_size * 0.0022 + (2 * 0.018 if TITLE_BACKGROUND else 0) + 0.018
+            shift = _line_h(title_size) + (2 * 0.018 if TITLE_BACKGROUND else 0) + 0.018
         draw_distance_bar(fig, progress * TOTAL_DIST_M, 1.0, shift=shift, map_frame=True)
     elif tracker_on_map and not tracker_stacked:
         draw_text_block(fig, [_tracker_line(progress * TOTAL_DIST_M)], DISTANCE_TRACKER_POSITION, 1.0,
@@ -1729,6 +1729,11 @@ def resolve_anchor(position):
     return x, y, ha, va
 
 
+def _line_h(fontsize):
+    """Height of one line of text as a fraction of the frame height."""
+    return fontsize * 1.14 / 72 / FIG_H
+
+
 def draw_text_block(fig, lines, position, alpha, background=True, line_gap=0.018, font_name=None, extra_top_pad=0.0,
                     extra_bottom_pad=0.0):
     """Draw one or more stacked lines of text anchored at `position` (see
@@ -1739,7 +1744,7 @@ def draw_text_block(fig, lines, position, alpha, background=True, line_gap=0.018
         y -= extra_top_pad
     elif va == "bottom":
         y += extra_bottom_pad
-    heights = [ln[1] * 0.0022 + (2 * 0.018 if background else 0) for ln in lines]
+    heights = [_line_h(ln[1]) + (2 * 0.018 if background else 0) for ln in lines]
     total_h = sum(heights) + line_gap * (len(lines) - 1)
 
     if va == "top":
@@ -1774,7 +1779,7 @@ def draw_pill_text(fig, x, y, text, alpha, ha="left", va="top", fontsize=13, bol
     # Estimate text width from character count (avoids an extra render pass)
     est_char_w = fontsize * 0.0072
     text_w = len(text) * est_char_w
-    text_h = fontsize * 0.0022
+    text_h = _line_h(fontsize)
 
     pad_x = pad_x if background else 0
     pad_y = pad_y if background else 0
@@ -2079,7 +2084,7 @@ def draw_photo_overlays(fig, photo, alpha, with_caption=True):
         shift = 0.0
         if show_cap and TIME_POSITION == DISTANCE_TRACKER_POSITION:
             tsize = _text_pts(TIME_SIZE_MULT)
-            shift = tsize * 0.0022 + (2 * 0.018 if TIME_BACKGROUND else 0) + 0.018
+            shift = _line_h(tsize) + (2 * 0.018 if TIME_BACKGROUND else 0) + 0.018
         draw_distance_bar(fig, photo["frac"] * TOTAL_DIST_M, alpha, shift=shift)
         return
     if show_cap and show_dist and TIME_POSITION == DISTANCE_TRACKER_POSITION:

@@ -1,0 +1,11 @@
+
+gpxpy
+matplotlib
+numpy
+scipy
+Pillow
+pillow-heif
+openpyxl
+
+# Optional: basemap tiles for map backgrounds
+contextily

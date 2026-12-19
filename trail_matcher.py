@@ -677,7 +677,7 @@ LOOK_LAYOUT = [
 
 FITTING_LAYOUT = [
     ("FITTING THE IMAGE", [
-        ("Whole Frame", ["Frame Padding", "Text Margin"]),
+        ("Whole Frame", ["Frame Padding", "Text Margin", "Text Margin Left/Right", "Text Margin Top/Bottom"]),
         ("Map Fit (space around the trail)", ["Map Zoom", "Map Padding Left/Right", "Map Padding Top/Bottom"]),
     ]),
 ]
@@ -1260,6 +1260,12 @@ def write_excel(result, excel_path):
                               "width (left/right edges) and height (top/bottom edges). Raise it, e.g. to "
                               "8 or more, to keep text clear of app buttons and captions that sit over "
                               "the edges of a phone video."),
+        ("Text Margin Left/Right", "", "Optional. Like Text Margin, but only for the LEFT and RIGHT edges "
+                                       "(percent of the frame's width). Leave blank to use Text Margin."),
+        ("Text Margin Top/Bottom", "", "Optional. Like Text Margin, but only for the TOP and BOTTOM edges "
+                                       "(percent of the frame's height). Leave blank to use Text Margin. "
+                                       "For a Facebook/Instagram Reel, about 14-16 here keeps text clear of the "
+                                       "app's buttons while Left/Right can stay small (e.g. 6)."),
 
         ("Show Title", "no", "'yes' or 'no' — show the trail name at the top of the map. The name is "
                                "the Trail Title at the top of the Settings tab."),

@@ -255,6 +255,47 @@ Rendering time depends on the length of the route, video settings, and computer 
 - Photo GPS coordinates and timestamps are used to determine photo placement. Missing metadata may affect matching accuracy.
 - Keep the original photos whenever possible, particularly if you plan to transfer or edit them before running the project.
 - The project was tested on Windows using Python 3.14.6 and FFmpeg 9.0.
+## Posting to Facebook and Instagram Reels
+
+Social apps cover parts of a vertical video with buttons and captions, and phones trim the
+edges on taller screens. A video can look perfect on a computer and lose things on a phone.
+Plan your layout around a "safe area" and test before you post.
+
+### Video shape
+- Reels: set **Video Shape** to `vertical` (1080 x 1920, 9:16).
+- Regular feed posts: 4:5 (1080 x 1350) or 3:4 (1080 x 1440) fit the feed best. Use
+  `custom` with **Video Width** and **Video Height**.
+
+### Safe area for a 1080 x 1920 Reel (approximate)
+- Top: about 14% (roughly 270 px) can be covered by the app.
+- Bottom: roughly 20-35% (400-670 px) can be covered by the caption and buttons.
+- Sides: plan on about 6-10% (65-110 px) being trimmed on taller phones.
+- Taller feed placements may also trim a few percent from the top and bottom.
+
+These numbers vary by phone and app version. Always check on a real phone.
+
+### Settings that help
+- **Text Margin Left/Right** and **Text Margin Top/Bottom**: keep the title, distance counter
+  and compass inside the safe area (for example 8-11 left/right, 15 top/bottom). Blank uses
+  **Text Margin**.
+- **Map Padding Left/Right**: leaves empty map beside the trail so it is not trimmed.
+- **Photo Fill Style**: `pad` shows the whole photo. `crop` fills the frame but cuts the
+  photo to fit, so a subject near an edge can be lost.
+- **Frame Padding**: adds space around photos and the map. A small value keeps photos away
+  from trimmed edges, at the cost of dark borders.
+- The elevation profile sits at the bottom of the frame, where the caption and buttons can
+  cover it. Consider turning it off for Reels.
+
+### Photos
+Photos with the subject near an edge, especially the bottom corners, are the most likely to
+lose something. Keep your subject toward the middle when you take or crop the photo, or give
+it extra margin.
+
+### Test before posting
+1. Render a draft, then the final video.
+2. Play the MP4 on a computer.
+3. Upload it as a private post or "Only me" Reel and watch it on your phone.
+4. Adjust the margins and re-render if anything is covered or trimmed.
 
 ## Known Issues and Potential Future Features
 

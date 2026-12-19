@@ -331,7 +331,7 @@ These ideas are not necessarily planned for a specific release. They represent o
 ### Development Assistance
 
 - [Claude](https://claude.ai/) and [ChatGPT](https://chatgpt.com/) – AI-assisted coding, troubleshooting, debugging, and development support.
-- 
+  
 ## License
 
 The code is released under the MIT License; see `LICENSE`. The photos and GPX file in the example project download are not covered by that license and may not be reused without permission.

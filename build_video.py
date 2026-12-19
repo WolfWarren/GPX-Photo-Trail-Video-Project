@@ -237,6 +237,8 @@ MARGIN_SIDE = 0.01              # photo card side margin
 MARGIN_TOP = 0.01                # photo card top margin
 MARGIN_BOTTOM = 0.01             # photo card bottom margin
 TEXT_MARGIN = 0.025             # a little extra breathing room for title/caption text
+TEXT_MARGIN_X = None            # left/right margin only; None = use TEXT_MARGIN
+TEXT_MARGIN_Y = None            # top/bottom margin only; None = use TEXT_MARGIN
 # -------------------------------------------------------------------------
 
 
@@ -371,7 +373,7 @@ def apply_settings(settings):
     global INTRO_LEN_SEC, INTRO_SHOW_NAME, INTRO_SHOW_DISTANCE, INTRO_SHOW_DATE, INTRO_FADE_IN, INTRO_DATE_TEXT
     global EXIT_LEN_SEC, EXIT_FADE_OUT
     global FONT_NAME, FONT_SIZE, FONT_OUTLINE, FONT_OUTLINE_COLOR, FONT_OUTLINE_SIZE
-    global TITLE_FONT_NAME, TIME_FONT_NAME, INTRO_FONT_NAME, TEXT_MARGIN
+    global TITLE_FONT_NAME, TIME_FONT_NAME, INTRO_FONT_NAME, TEXT_MARGIN, TEXT_MARGIN_X, TEXT_MARGIN_Y
     global TITLE_SIZE_MULT, INTRO_SIZE_MULT, TIME_SIZE_MULT, TRACKER_SIZE_MULT
     global TITLE_BOLD, INTRO_NAME_BOLD, INTRO_DETAILS_BOLD, TIME_BOLD, TRACKER_BOLD
     global TRACKER_SIZE, TRACKER_COLOR, TRACKER_OUTLINE_COLOR, TRACKER_OUTLINE_PCT
@@ -604,6 +606,21 @@ def apply_settings(settings):
         TEXT_MARGIN = margin_pct / 100
     else:
         print(f"NOTE: Text Margin ({margin_pct}) should be between 0 and 25 (percent) — keeping {TEXT_MARGIN * 100:g}.")
+
+    # Optional separate margins; blank = use Text Margin for that direction.
+    for _name, _which in (("Text Margin Left/Right", "X"), ("Text Margin Top/Bottom", "Y")):
+        _val = as_float(_name, None)
+        if _val is None:
+            _new = None
+        elif 0 <= _val <= 25:
+            _new = _val / 100
+        else:
+            print(f"NOTE: {_name} ({_val}) should be between 0 and 25 (percent) — using Text Margin instead.")
+            _new = None
+        if _which == "X":
+            TEXT_MARGIN_X = _new
+        else:
+            TEXT_MARGIN_Y = _new
 
     # Text sizes can be typed as a pixel size ("24px") instead of the usual percent / multiplier.
     ref_width_px = width_px or 1280      # the Video Width the pixel sizes refer to
@@ -1722,8 +1739,10 @@ def resolve_anchor(position):
         if h not in ("left", "center", "right"):
             h = "left"
 
-    x = TEXT_MARGIN if h == "left" else (1 - TEXT_MARGIN if h == "right" else 0.5)
-    y = 1 - TEXT_MARGIN if v == "top" else (TEXT_MARGIN if v == "bottom" else 0.5)
+    mx = TEXT_MARGIN if TEXT_MARGIN_X is None else TEXT_MARGIN_X     # left/right edges
+    my = TEXT_MARGIN if TEXT_MARGIN_Y is None else TEXT_MARGIN_Y     # top/bottom edges
+    x = mx if h == "left" else (1 - mx if h == "right" else 0.5)
+    y = 1 - my if v == "top" else (my if v == "bottom" else 0.5)
     ha = "left" if h == "left" else ("right" if h == "right" else "center")
     va = "top" if v == "top" else ("bottom" if v == "bottom" else "center")
     return x, y, ha, va
